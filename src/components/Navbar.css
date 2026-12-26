@@ -74,7 +74,7 @@
 /* links ---------------------------------------------------------- */
 .nav__links {
   display: flex;
-  gap: clamp(18px, 2.4vw, 42px);
+  gap: clamp(14px, 1.8vw, 34px);
   justify-self: center;
 }
 

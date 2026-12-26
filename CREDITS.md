@@ -54,6 +54,25 @@ Used under **CC0 / public domain** (PxHere, Rawpixel free collection) or the
 All photographs were cropped to 4:5 (1000×1250) and re-compressed for the web; a light
 CSS grade is applied at render time so the set reads as one campaign.
 
+## Environment maps (HDRI)
+
+The showroom's five lighting environments use 1k HDRIs from [Poly Haven](https://polyhaven.com)
+under **CC0** (public domain):
+
+| File | Poly Haven asset |
+| --- | --- |
+| `public/hdr/sun.hdr` | kloofendal_48d_partly_cloudy_puresky |
+| `public/hdr/night.hdr` | evening_road_01 |
+| `public/hdr/indoor.hdr` | small_empty_room_1 |
+| `public/hdr/studio.hdr` | studio_small_08 |
+| `public/hdr/golden.hdr` | sunset_in_the_chalk_quarry |
+
+## 3D models
+
+All 3D geometry in the project — the hero ring, the craft stone and every showroom piece and
+display form — is built procedurally in code with Three.js geometries. No third-party model
+files are used.
+
 ## Icons
 
 Brand glyphs in `src/components/SocialIcons.jsx` are hand-drawn SVGs for this project.

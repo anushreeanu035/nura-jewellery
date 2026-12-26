@@ -32,6 +32,7 @@ npm run preview    # serve the production build → http://localhost:4173
 | **Our Story** | Sticky editorial image column with a wipe reveal, an animation seal, drop-cap copy and three craft marks. |
 | **The Standard** | Four principles (Precision, Provenance, Patience, Play) as a hairline-ruled list with Lucide icons. |
 | **Featured Collections** | Twelve distinct collections. Each card has its own photograph, tone colour, hover tilt (CSS 3D), image zoom, line reveal and a detail sheet that opens on click. |
+| **The 360° Showroom** | Real-time 3D viewer: four pieces (ring on a hand form, pendant on a bust, bangles on a wrist, earrings on an ear form) you can drag through 360°, zoom into, reset, or take full screen — with five switchable lighting environments (Natural Sunlight, Night, Indoor, Studio, Golden Hour), an ambient-occlusion contact shadow, a product rail and a details panel. |
 | **Craftsmanship** | Dark band with a **draggable 3D emerald** (orbit controls), the four craft pillars, and a wide workbench image with a wipe reveal. |
 | **Editorial CTA** | Full-width portrait with a dark veil, "Made to be remembered." and an Explore More button. |
 | **Footer** | Brand block, navigation, six collections, contact placeholders, social icons, copyright and the independent-concept disclaimer. |
@@ -62,6 +63,7 @@ nura-jewellery/
 ├── index.html                     # fonts, meta, favicon
 ├── vite.config.js
 ├── public/images/                 # optimised photography (JPEG, ~2.8 MB total)
+├── public/hdr/                    # five CC0 HDRI environments (Poly Haven, 1k)
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx                    # section order
@@ -78,7 +80,10 @@ nura-jewellery/
 │   ├── three/
 │   │   ├── StudioEnv.jsx          # procedural light-card environment (no HDR fetch)
 │   │   ├── RingScene.jsx          # hero solitaire
-│   │   └── GemScene.jsx           # draggable emerald in the craft section
+│   │   ├── GemScene.jsx           # draggable emerald in the craft section
+│   │   └── showroom/
+│   │       ├── ShowroomScene.jsx  # lighting rigs, camera rig, env switching
+│   │       └── pieces.jsx         # four procedural pieces + display forms
 │   └── components/
 │       ├── Navbar.jsx / .css
 │       ├── Hero.jsx / .css
@@ -87,6 +92,8 @@ nura-jewellery/
 │       ├── Collections.jsx / .css
 │       ├── CollectionCard.jsx
 │       ├── CollectionModal.jsx
+│       ├── Showroom.jsx / .css    # 360° showroom UI
+│       ├── ProductGlyph.jsx
 │       ├── Craftsmanship.jsx / .css
 │       ├── EditorialCta.jsx / .css
 │       ├── Footer.jsx / .css
@@ -101,7 +108,28 @@ nura-jewellery/
 
 ## How the 3D is built
 
-Both scenes are **procedural** — no `.glb` or HDR files to download:
+There are three 3D experiences: the hero ring, the craft-section emerald, and the
+showroom. **No `.glb`/`.gltf` models were available under a usable licence**, so every piece
+is modelled procedurally in Three.js geometry — the display forms (hand, bust, wrist, ear)
+too. They are demonstration models, and the showroom says so in its details panel; they are
+not scans or photographs of real pieces.
+
+**Showroom mechanics**
+
+- **Rotation & zoom:** `OrbitControls` with damping and no panning, distance clamped per
+  piece (the ring zooms in to 1.15 units for stone-level inspection). Auto-rotation resumes
+  2.6 s after the visitor stops dragging.
+- **Lighting environments:** each mode swaps a 1k HDRI (Poly Haven, CC0), a key/fill/rim
+  light rig, `toneMappingExposure`, `scene.environmentIntensity`, the contact-shadow
+  opacity and the CSS backdrop. Intensities and colours are lerped frame by frame, so a
+  switch reads as a fade rather than a flash.
+- **Shadows:** a soft `ContactShadows` pass grounds the piece on the stage (no shadow maps).
+- **Performance:** the whole showroom is a separate lazy chunk, the canvas only mounts when
+  the section is within 500 px of the viewport, `dpr` is capped at 1.7, and a missing WebGL
+  context falls back to a still.
+
+The hero ring and the craft emerald use procedural `<Lightformer>` studio environments
+instead of HDRIs, so they cost no downloads:
 
 - The ring is a `torusGeometry` band, a comfort ring, a setting collar and an
   octahedron stone with a transmissive `meshPhysicalMaterial`.
@@ -143,3 +171,9 @@ Both scenes are **procedural** — no `.glb` or HDR files to download:
   reshoot the whole set to one art direction.
 - The 3D scenes need WebGL; without it (or if the scene throws) a still photograph is
   shown automatically.
+- The showroom's pieces are **procedural demonstration models**, not photoreal GLB assets:
+  the ring, bangles, pendant and earrings are modelled in code, and the display forms are
+  sculpted abstractions (a plaster hand, bust, wrist and ear). Replacing them with licensed
+  or scanned GLB/GLTF assets is a drop-in change in `src/three/showroom/pieces.jsx`.
+- There is no 360° image-sequence fallback, because no turntable photo sequences exist for
+  these pieces — the viewer is real-time 3D, not a sequence.

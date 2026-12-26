@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import OurStory from './components/OurStory'
 import Standard from './components/Standard'
 import Collections from './components/Collections'
+import Showroom from './components/Showroom'
 import Craftsmanship from './components/Craftsmanship'
 import EditorialCta from './components/EditorialCta'
 import Footer from './components/Footer'
@@ -20,6 +21,7 @@ export default function App() {
         <OurStory />
         <Standard />
         <Collections />
+        <Showroom />
         <Craftsmanship />
         <EditorialCta />
       </main>

@@ -142,6 +142,7 @@ export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Our Story', href: '#story' },
   { label: 'Collections', href: '#collections' },
+  { label: 'Showroom', href: '#showroom' },
   { label: 'Craftsmanship', href: '#craftsmanship' },
   { label: 'Contact', href: '#contact' },
 ]
