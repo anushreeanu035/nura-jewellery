@@ -32,7 +32,7 @@ npm run preview    # serve the production build → http://localhost:4173
 | **Our Story** | Sticky editorial image column with a wipe reveal, an animation seal, drop-cap copy and three craft marks. |
 | **The Standard** | Four principles (Precision, Provenance, Patience, Play) as a hairline-ruled list with Lucide icons. |
 | **Featured Collections** | Twelve distinct collections. Each card has its own photograph, tone colour, hover tilt (CSS 3D), image zoom, line reveal and a detail sheet that opens on click. |
-| **The 360° Showroom** | Real-time 3D viewer: four pieces (ring on a hand form, pendant on a bust, bangles on a wrist, earrings on an ear form) you can drag through 360°, zoom into, reset, or take full screen — with five switchable lighting environments (Natural Sunlight, Night, Indoor, Studio, Golden Hour), an ambient-occlusion contact shadow, a product rail and a details panel. |
+| **The 360° Showroom** | Real-time 3D viewer with **one piece per collection** (twelve: rivière, solitaire, cuff, bangles, pendant, hoops, drops …) on velvet display forms you can drag through 360°, zoom into, reset, or take full screen — with six switchable lighting environments (Natural Daylight, Luxury Night, Indoor Warm Lighting, Professional Studio, Golden Hour, Luxury Boutique), a contact shadow, a product rail and a details panel. The Aeterna rivière is the reference piece: a graduated line of instanced brilliant-cut diamonds with dispersion, bezel-set in white gold on a satin bust. |
 | **Craftsmanship** | Dark band with a **draggable 3D emerald** (orbit controls), the four craft pillars, and a wide workbench image with a wipe reveal. |
 | **Editorial CTA** | Full-width portrait with a dark veil, "Made to be remembered." and an Explore More button. |
 | **Footer** | Brand block, navigation, six collections, contact placeholders, social icons, copyright and the independent-concept disclaimer. |
@@ -119,7 +119,7 @@ not scans or photographs of real pieces.
 - **Rotation & zoom:** `OrbitControls` with damping and no panning, distance clamped per
   piece (the ring zooms in to 1.15 units for stone-level inspection). Auto-rotation resumes
   2.6 s after the visitor stops dragging.
-- **Lighting environments:** each mode swaps a 1k HDRI (Poly Haven, CC0), a key/fill/rim
+- **Lighting environments (six):** each mode swaps a 1k HDRI (Poly Haven, CC0), a key/fill/rim
   light rig, `toneMappingExposure`, `scene.environmentIntensity`, the contact-shadow
   opacity and the CSS backdrop. Intensities and colours are lerped frame by frame, so a
   switch reads as a fade rather than a flash.
@@ -171,9 +171,11 @@ instead of HDRIs, so they cost no downloads:
   reshoot the whole set to one art direction.
 - The 3D scenes need WebGL; without it (or if the scene throws) a still photograph is
   shown automatically.
-- The showroom's pieces are **procedural demonstration models**, not photoreal GLB assets:
-  the ring, bangles, pendant and earrings are modelled in code, and the display forms are
-  sculpted abstractions (a plaster hand, bust, wrist and ear). Replacing them with licensed
-  or scanned GLB/GLTF assets is a drop-in change in `src/three/showroom/pieces.jsx`.
+- The showroom's pieces are **procedural demonstration models**, not photoreal GLB assets: all
+  twelve pieces are modelled in code (lathe-cut stones, lathe profiles, extrusions) on velvet
+  sculpted forms. The Aeterna rivière gets closest to the reference — instanced brilliant
+  stones with dispersion — but the forms are still abstractions, not scanned mannequins.
+  Replacing them with licensed GLB/GLTF assets is a drop-in change in
+  `src/three/showroom/pieces.jsx`.
 - There is no 360° image-sequence fallback, because no turntable photo sequences exist for
   these pieces — the viewer is real-time 3D, not a sequence.

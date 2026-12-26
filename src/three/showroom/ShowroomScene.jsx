@@ -6,10 +6,17 @@ import Piece from './pieces'
 
 /** camera distance limits per piece — close enough to inspect a stone, far enough to see the form */
 const ZOOM = {
-  ring: { min: 1.15, max: 7 },
-  necklace: { min: 2.1, max: 8 },
-  bangle: { min: 1.8, max: 8 },
-  earrings: { min: 0.95, max: 6 },
+  hand: { min: 1.15, max: 7 },
+  bust: { min: 2.1, max: 8 },
+  wrist: { min: 1.8, max: 8 },
+  ear: { min: 0.95, max: 6 },
+}
+
+const SHADOW = {
+  hand: -1.7,
+  bust: -1.45,
+  wrist: -1.35,
+  ear: -1.15,
 }
 
 function Lights({ env }) {
@@ -95,7 +102,7 @@ function ViewerRig({ product, command, autoRotate, onUserInteract }) {
   const controls = useRef()
   const goal = useRef(null)
   const { camera } = useThree()
-  const limits = ZOOM[product.kind] ?? { min: 1.5, max: 8 }
+  const limits = ZOOM[product.form] ?? { min: 1.5, max: 8 }
 
   // product switch → glide to that piece's framing
   useEffect(() => {
@@ -178,12 +185,12 @@ function Scene({ product, env, command, autoRotate, onUserInteract }) {
         <Environment key={env.hdr} files={env.hdr} />
       </Suspense>
 
-      <group position={[0, product.kind === 'necklace' ? 0.35 : 0, 0]}>
+      <group position={[0, product.form === 'bust' ? 0.35 : 0, 0]}>
         <Piece kind={product.kind} />
       </group>
 
       <ContactShadows
-        position={[0, product.kind === 'necklace' ? -1.55 : -1.7, 0]}
+        position={[0, SHADOW[product.form] ?? -1.6, 0]}
         scale={9}
         blur={2.6}
         far={5}

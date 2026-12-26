@@ -66,6 +66,7 @@ under **CC0** (public domain):
 | `public/hdr/indoor.hdr` | small_empty_room_1 |
 | `public/hdr/studio.hdr` | studio_small_08 |
 | `public/hdr/golden.hdr` | sunset_in_the_chalk_quarry |
+| `public/hdr/boutique.hdr` | hotel_room |
 
 ## 3D models
 

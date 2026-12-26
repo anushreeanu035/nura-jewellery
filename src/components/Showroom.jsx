@@ -102,7 +102,7 @@ export default function Showroom() {
                 aria-pressed={p.id === productId}
                 title={p.name}
               >
-                <ProductGlyph kind={p.kind} />
+                <ProductGlyph kind={p.glyph} />
                 <span className="showroom__thumb-name">{p.name}</span>
               </button>
             ))}
