@@ -1,0 +1,34 @@
+{
+  "name": "nura-fine-jewellery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "description": "N\u016bra \u2014 a fictional fine jewellery house. Independent portfolio concept built with React, Vite, Three.js and modular CSS.",
+  "author": "Portfolio concept",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "vite",
+    "three.js",
+    "jewellery",
+    "portfolio",
+    "concept"
+  ]
+}
