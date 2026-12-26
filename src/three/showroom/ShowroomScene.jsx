@@ -1,8 +1,9 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Environment, OrbitControls } from '@react-three/drei'
+import { ContactShadows, Environment, OrbitControls, SoftShadows, useEnvironment } from '@react-three/drei'
 import * as THREE from 'three'
 import Piece from './pieces'
+import { EnvContext } from './forms'
 
 /** camera distance limits per piece — close enough to inspect a stone, far enough to see the form */
 const ZOOM = {
@@ -175,6 +176,26 @@ function ViewerRig({ product, command, autoRotate, onUserInteract }) {
   )
 }
 
+/** Provides the environment cube map that the diamond refraction shader samples. */
+function RefractionEnv({ hdr, children }) {
+  const envMap = useEnvironment({ files: hdr })
+  return <EnvContext.Provider value={envMap}>{children}</EnvContext.Provider>
+}
+
+/** Every mesh casts and receives the soft key-light shadow. */
+function ShadowCaster({ children }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    ref.current?.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true
+        o.receiveShadow = true
+      }
+    })
+  })
+  return <group ref={ref}>{children}</group>
+}
+
 function Scene({ product, env, command, autoRotate, onUserInteract }) {
   return (
     <>
@@ -185,9 +206,15 @@ function Scene({ product, env, command, autoRotate, onUserInteract }) {
         <Environment key={env.hdr} files={env.hdr} />
       </Suspense>
 
-      <group position={[0, product.form === 'bust' ? 0.35 : 0, 0]}>
-        <Piece kind={product.kind} />
-      </group>
+      <Suspense fallback={null}>
+        <RefractionEnv hdr={env.hdr}>
+          <group position={[0, product.form === 'bust' ? 0.35 : 0, 0]}>
+            <ShadowCaster>
+              <Piece kind={product.kind} />
+            </ShadowCaster>
+          </group>
+        </RefractionEnv>
+      </Suspense>
 
       <ContactShadows
         position={[0, SHADOW[product.form] ?? -1.6, 0]}
@@ -213,7 +240,6 @@ function Scene({ product, env, command, autoRotate, onUserInteract }) {
 export default function ShowroomScene({ product, env, command, autoRotate, onUserInteract }) {
   return (
     <Canvas
-      shadows={false}
       dpr={[1, 1.7]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 30, near: 0.1, far: 60, position: product.camera.position }}

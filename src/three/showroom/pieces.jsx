@@ -424,7 +424,6 @@ export function MograPiece() {
  * ──────────────────────────────────────────────────────────────── */
 function AeternaRiviere() {
   const gemGeo = useBrilliantGeometry()
-  const gemsRef = useRef(null)
   const setsRef = useRef(null)
 
   const { items, tube } = useMemo(() => {
@@ -459,21 +458,13 @@ function AeternaRiviere() {
   }, [])
 
   useLayoutEffect(() => {
-    const gems = gemsRef.current
     const sets = setsRef.current
-    if (!gems || !sets) return
+    if (!sets) return
 
     const dummy = new THREE.Object3D()
     const rotX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2)
 
     items.forEach((item, i) => {
-      // stone
-      dummy.position.copy(item.p)
-      dummy.quaternion.copy(item.q)
-      dummy.scale.setScalar(item.rad * 2)
-      dummy.updateMatrix()
-      gems.setMatrixAt(i, dummy.matrix)
-
       // bezel / gallery around the girdle, sitting just behind the stone
       dummy.position.copy(item.p).addScaledVector(item.nrm, -item.rad * 0.16)
       dummy.quaternion.copy(item.q).multiply(rotX)
@@ -482,9 +473,7 @@ function AeternaRiviere() {
       sets.setMatrixAt(i, dummy.matrix)
     })
 
-    gems.instanceMatrix.needsUpdate = true
     sets.instanceMatrix.needsUpdate = true
-    gems.computeBoundingSphere()
     sets.computeBoundingSphere()
   }, [items])
 
@@ -495,9 +484,17 @@ function AeternaRiviere() {
         <Platinum />
       </mesh>
 
-      <instancedMesh ref={gemsRef} args={[gemGeo, null, items.length]}>
-        <Diamond />
-      </instancedMesh>
+      {items.map((item, i) => (
+        <mesh
+          key={i}
+          geometry={gemGeo}
+          position={item.p}
+          quaternion={item.q}
+          scale={item.rad * 2}
+        >
+          <Diamond />
+        </mesh>
+      ))}
 
       <instancedMesh ref={setsRef} args={[null, null, items.length]}>
         <torusGeometry args={[0.545, 0.05, 8, 20]} />

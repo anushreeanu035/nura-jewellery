@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { RoundedBox } from '@react-three/drei'
+import { createContext, useContext, useMemo } from 'react'
+import { RoundedBox, MeshRefractionMaterial } from '@react-three/drei'
 import * as THREE from 'three'
 
 /* ────────────────────────────────────────────────────────────────
@@ -72,8 +72,8 @@ const GRAIN = makeGrain()
 export function Ivory(props) {
   return (
     <meshPhysicalMaterial
-      color="#d3c2ab"
-      roughness={0.84}
+      color="#d8c8b2"
+      roughness={0.86}
       metalness={0}
       sheen={1}
       sheenColor="#fff0db"
@@ -81,7 +81,7 @@ export function Ivory(props) {
       clearcoat={0.06}
       clearcoatRoughness={0.85}
       bumpMap={GRAIN}
-      bumpScale={0.05}
+      bumpScale={0.07}
       envMapIntensity={0.65}
       {...props}
     />
@@ -93,20 +93,27 @@ export function IvoryShade(props) {
   return <Ivory color="#b9a892" {...props} />
 }
 
+export const EnvContext = createContext(null)
+
+/**
+ * Diamonds use a physical transmission material with chromatic dispersion.
+ * (drei's MeshRefractionMaterial is incompatible with the bundled three
+ * version — its shader include was removed — so the physical path is used.)
+ */
 export function Diamond(props) {
   return (
     <meshPhysicalMaterial
-      color="#f8fbff"
-      roughness={0.008}
+      color="#ffffff"
+      roughness={0.01}
       metalness={0}
-      transmission={0.82}
-      thickness={0.22}
-      ior={2.5}
-      dispersion={4}
+      transmission={0.92}
+      thickness={0.32}
+      ior={2.42}
+      dispersion={3}
       specularIntensity={1}
       clearcoat={1}
       clearcoatRoughness={0}
-      envMapIntensity={2.7}
+      envMapIntensity={2.0}
       flatShading
       {...props}
     />
