@@ -151,6 +151,16 @@ instead of HDRIs, so they cost no downloads:
 - Images are pre-cropped to 4:5 (1000×1250, quality 84, progressive) with `width` /
   `height` set to avoid layout shift and `loading="lazy"` below the fold.
 
+## Replacing the rivière with a real GLB
+
+The showroom has a drop-in slot for a licensed model: put it at
+`public/models/riviere.glb`. `src/three/showroom/ExternalPiece.jsx` checks for that
+file (HEAD request), and when it exists the showroom renders it instead of the
+code-built Aeterna rivière — everything else (bust, six light rigs, orbit
+controls, zoom, reset, full screen, details panel) is unchanged. The loader
+re-centres and scales the model and turns on shadow flags; authored PBR
+materials are kept.
+
 ## Customising
 
 - Add or rename a collection in `src/data/collections.js`; the grid, modal and footer
