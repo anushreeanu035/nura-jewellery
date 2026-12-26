@@ -5,10 +5,11 @@
  * lives in `src/three/showroom/pieces.jsx` (built procedurally — see the note
  * in the details panel, which says so plainly).
  *
- * `environments` are the five lighting rigs. Each one swaps an HDRI
+ * `environments` are the six lighting rigs. Each one swaps an HDRI
  * (Poly Haven, CC0 — see CREDITS.md), the light intensities, the exposure and
  * the backdrop, while the piece stays exactly where it is.
  */
+import { collections } from './collections'
 
 export const environments = [
   {
@@ -103,6 +104,17 @@ export const environments = [
   },
 ]
 
+/**
+ * The mannequin each `form` is displayed on — shown in the viewer spec sheet
+ * and used in the completion report.
+ */
+export const mannequins = {
+  bust: 'Neck & upper-body bust',
+  hand: 'Hand — ring finger',
+  wrist: 'Wrist & hand',
+  ear: 'Ear & head',
+}
+
 export const products = [
   {
     id: 'aeterna',
@@ -116,6 +128,8 @@ export const products = [
     materials: ['18k white gold', 'Round brilliant diamonds'],
     gemstone: 'Diamond · graduated rivière',
     camera: { position: [0, 0.05, 2.95], target: [0, -0.02, 0] },
+    credit:
+      'Licensed model: “Tennis Chain” by Graphetta (CC BY 4.0), decimated, re-draped and re-lit for this viewer.',
   },
   {
     id: 'blaze',
@@ -261,3 +275,8 @@ export const products = [
     camera: { position: [0, -0.15, 3.9], target: [0, -0.35, 0] },
   },
 ]
+
+/** the still photograph for a piece (collection card, and the WebGL-off fallback) */
+export function productImage(id) {
+  return collections.find((c) => c.id === id)?.image ?? '/images/col-blaze.jpg'
+}

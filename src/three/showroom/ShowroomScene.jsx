@@ -5,6 +5,8 @@ import * as THREE from 'three'
 import Piece from './pieces'
 import { EnvContext } from './forms'
 
+const Y_AXIS = new THREE.Vector3(0, 1, 0)
+
 /** camera distance limits per piece — close enough to inspect a stone, far enough to see the form */
 const ZOOM = {
   hand: { min: 1.15, max: 7 },
@@ -102,15 +104,29 @@ function Atmosphere({ env }) {
 function ViewerRig({ product, command, autoRotate, onUserInteract }) {
   const controls = useRef()
   const goal = useRef(null)
-  const { camera } = useThree()
+  const { camera, size } = useThree()
   const limits = ZOOM[product.form] ?? { min: 1.5, max: 8 }
+
+  // the pieces were framed for a wide 16:10 stage — a narrow stage (a phone,
+  // or the product sheet) pulls the camera back a little so the piece is
+  // never cropped at the sides
+  const aspect = size.width / Math.max(1, size.height)
+  const fit = aspect >= 1.3 ? 1 : Math.pow(1.3 / aspect, 0.55)
+  const fitRef = useRef(fit)
+  fitRef.current = fit
+
+  const framed = (p) => {
+    const target = new THREE.Vector3(...p.camera.target)
+    const pos = new THREE.Vector3(...p.camera.position)
+      .sub(target)
+      .multiplyScalar(fitRef.current)
+      .add(target)
+    return { pos, target }
+  }
 
   // product switch → glide to that piece's framing
   useEffect(() => {
-    goal.current = {
-      pos: new THREE.Vector3(...product.camera.position),
-      target: new THREE.Vector3(...product.camera.target),
-    }
+    goal.current = framed(product)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id])
 
@@ -121,10 +137,16 @@ function ViewerRig({ product, command, autoRotate, onUserInteract }) {
     if (!ctrl) return
 
     if (command.type === 'reset') {
-      goal.current = {
-        pos: new THREE.Vector3(...product.camera.position),
-        target: new THREE.Vector3(...product.camera.target),
-      }
+      goal.current = framed(product)
+      return
+    }
+
+    // front / side / back presets: a yaw around the piece from its framing
+    if (command.type === 'view') {
+      const base = framed(product)
+      const offset = base.pos.sub(base.target)
+      offset.applyAxisAngle(Y_AXIS, THREE.MathUtils.degToRad(command.angle || 0))
+      goal.current = { pos: base.target.clone().add(offset), target: base.target }
       return
     }
 

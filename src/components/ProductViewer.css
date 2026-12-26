@@ -1,0 +1,44 @@
+/* viewing-angle presets (Front · Side · Back) — part of the shared viewer chrome */
+
+.pview__views {
+  position: absolute;
+  left: 16px;
+  top: 62px;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(251, 247, 240, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 24, 19, 0.08);
+  z-index: 3;
+}
+
+.pview__view {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(30, 24, 19, 0.7);
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.pview__view:hover {
+  background: rgba(30, 24, 19, 0.06);
+}
+
+.pview__view.is-active {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+@media (max-width: 760px) {
+  .pview__views {
+    left: 12px;
+    top: 56px;
+  }
+}
