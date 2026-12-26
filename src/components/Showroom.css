@@ -400,6 +400,17 @@
   margin-top: 10px;
 }
 
+.showroom__credit {
+  font-size: 0.62rem;
+  line-height: 1.55;
+  color: rgba(251, 247, 240, 0.5);
+}
+
+.showroom__credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .showroom__note {
   margin-top: auto;
   padding-top: 16px;
@@ -430,7 +441,18 @@
 
   .showroom__specs,
   .showroom__cta,
-  .showroom__note {
+  .showroom__credit {
+  font-size: 0.62rem;
+  line-height: 1.55;
+  color: rgba(251, 247, 240, 0.5);
+}
+
+.showroom__credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.showroom__note {
     grid-column: 2;
   }
 
@@ -505,7 +527,18 @@
   .showroom__panel > *,
   .showroom__specs,
   .showroom__cta,
-  .showroom__note {
+  .showroom__credit {
+  font-size: 0.62rem;
+  line-height: 1.55;
+  color: rgba(251, 247, 240, 0.5);
+}
+
+.showroom__credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.showroom__note {
     grid-column: 1;
   }
 

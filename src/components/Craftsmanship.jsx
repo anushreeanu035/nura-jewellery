@@ -4,6 +4,7 @@ import Reveal from './Reveal'
 import SceneBoundary from './SceneBoundary'
 import { useHasWebGL } from '../hooks/useHasWebGL'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useInView } from '../hooks/useInView'
 import { craftSteps } from '../data/content'
 import './Craftsmanship.css'
 
@@ -12,6 +13,7 @@ const GemScene = lazy(() => import('../three/GemScene'))
 export default function Craftsmanship() {
   const webgl = useHasWebGL()
   const reduced = useReducedMotion()
+  const [stageRef, stageInView] = useInView({ threshold: 0.02, rootMargin: '0px', once: false })
 
   return (
     <section
@@ -36,11 +38,11 @@ export default function Craftsmanship() {
         </header>
 
         <div className="craft__grid">
-          <div className="craft__stage">
+          <div className="craft__stage" ref={stageRef}>
             <SceneBoundary fallback="/images/col-beyond.jpg" className="craft__fallback">
               <Suspense fallback={<img className="craft__fallback" src="/images/col-beyond.jpg" alt="" />}>
                 {webgl ? (
-                  <GemScene reduced={reduced} />
+                  <GemScene reduced={reduced} active={stageInView} />
                 ) : (
                   <img className="craft__fallback" src="/images/col-beyond.jpg" alt="" />
                 )}

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { GltfPiece, useModelAvailable } from './ExternalPiece'
+import { DrapedRiviere, useModelAvailable } from './ExternalPiece'
 import {
   Gold,
   GoldDeep,
@@ -511,7 +511,7 @@ export function AeternaPiece() {
   const hasModel = useModelAvailable(RIVIERE_MODEL_URL)
   return (
     <BustForm>
-      {hasModel ? <GltfPiece url={RIVIERE_MODEL_URL} size={0.95} /> : <AeternaRiviere />}
+      {hasModel ? <DrapedRiviere url={RIVIERE_MODEL_URL} /> : <AeternaRiviere />}
     </BustForm>
   )
 }

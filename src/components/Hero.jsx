@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import SceneBoundary from './SceneBoundary'
 import { useHasWebGL } from '../hooks/useHasWebGL'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useInView } from '../hooks/useInView'
 import './Hero.css'
 
 const RingScene = lazy(() => import('../three/RingScene'))
@@ -12,6 +13,7 @@ const words = ['Adorn', 'Your', 'Story']
 export default function Hero() {
   const webgl = useHasWebGL()
   const reduced = useReducedMotion()
+  const [stageRef, stageInView] = useInView({ threshold: 0.02, rootMargin: '0px', once: false })
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
@@ -62,11 +64,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__stage">
+        <div className="hero__stage" ref={stageRef}>
           <SceneBoundary fallback="/images/col-blaze.jpg" className="hero__fallback">
             <Suspense fallback={<img className="hero__fallback" src="/images/col-blaze.jpg" alt="" />}>
               {webgl ? (
-                <RingScene reduced={reduced} />
+                <RingScene reduced={reduced} active={stageInView} />
               ) : (
                 <img className="hero__fallback" src="/images/col-blaze.jpg" alt="" />
               )}

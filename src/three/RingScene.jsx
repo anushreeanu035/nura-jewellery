@@ -65,7 +65,7 @@ function Solitaire({ reduced }) {
   )
 }
 
-export default function RingScene({ reduced = false }) {
+export default function RingScene({ reduced = false, active = true }) {
   return (
     <Canvas
       className="ring-canvas"
@@ -73,7 +73,7 @@ export default function RingScene({ reduced = false }) {
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ position: [0, 0.05, 6.2], fov: 34 }}
       aria-hidden="true"
-      frameloop="always"
+      frameloop={active ? 'always' : 'never'}
     >
       <Suspense fallback={null}>
         <StudioEnv />

@@ -61,7 +61,7 @@ function CrownStone({ reduced }) {
   )
 }
 
-export default function GemScene({ reduced = false }) {
+export default function GemScene({ reduced = false, active = true }) {
   return (
     <Canvas
       className="gem-canvas"
@@ -69,6 +69,7 @@ export default function GemScene({ reduced = false }) {
       gl={{ antialias: true, alpha: true }}
       camera={{ position: [0, 0.2, 5.9], fov: 34 }}
       aria-hidden="true"
+      frameloop={active ? 'always' : 'never'}
     >
       <Suspense fallback={null}>
         <StudioEnv intensity={0.85} />

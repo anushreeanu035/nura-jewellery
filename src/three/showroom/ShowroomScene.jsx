@@ -8,7 +8,7 @@ import { EnvContext } from './forms'
 /** camera distance limits per piece — close enough to inspect a stone, far enough to see the form */
 const ZOOM = {
   hand: { min: 1.15, max: 7 },
-  bust: { min: 2.1, max: 8 },
+  bust: { min: 1.15, max: 8 },
   wrist: { min: 1.8, max: 8 },
   ear: { min: 0.95, max: 6 },
 }
@@ -237,10 +237,11 @@ function Scene({ product, env, command, autoRotate, onUserInteract }) {
   )
 }
 
-export default function ShowroomScene({ product, env, command, autoRotate, onUserInteract }) {
+export default function ShowroomScene({ product, env, command, autoRotate, onUserInteract, active = true }) {
   return (
     <Canvas
       dpr={[1, 1.7]}
+      frameloop={active ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 30, near: 0.1, far: 60, position: product.camera.position }}
       onCreated={({ gl }) => {

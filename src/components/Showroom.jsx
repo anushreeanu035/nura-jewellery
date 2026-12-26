@@ -25,6 +25,11 @@ export default function Showroom() {
   const webgl = useHasWebGL()
   const reduced = useReducedMotion()
   const [stageRef, inView] = useInView({ threshold: 0, rootMargin: '500px 0px' })
+  const [activeRef, active] = useInView({ threshold: 0.02, rootMargin: '0px', once: false })
+  const setStage = useCallback((el) => {
+    stageRef.current = el
+    activeRef.current = el
+  }, [stageRef, activeRef])
 
   const [productId, setProductId] = useState(products[0].id)
   const [envId, setEnvId] = useState(environments[0].id)
@@ -111,7 +116,7 @@ export default function Showroom() {
           {/* stage */}
           <div
             className="showroom__stage"
-            ref={stageRef}
+            ref={setStage}
             style={{ background: env.background }}
             tabIndex={-1}
           >
@@ -133,6 +138,7 @@ export default function Showroom() {
                     command={command}
                     autoRotate={autoRotate && !reduced}
                     onUserInteract={handleInteract}
+                    active={active}
                   />
                 </Suspense>
               ) : (
@@ -225,6 +231,12 @@ export default function Showroom() {
               Demonstration model — geometry built in code for this concept, not a scanned or
               photographed piece.
             </p>
+            {product.id === 'aeterna' && (
+              <p className="showroom__credit">
+                Necklace model: “Tennis Chain” by Graphetta (CC BY 4.0), re-draped and re-lit in
+                this viewer.
+              </p>
+            )}
           </aside>
         </Reveal>
       </div>

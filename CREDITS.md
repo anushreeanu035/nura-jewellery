@@ -70,6 +70,21 @@ under **CC0** (public domain):
 
 ## 3D models
 
+### Aeterna rivière (showroom)
+
+- **"Tennis Chain"** by **Graphetta** — https://sketchfab.com/3d-models/tennis-chain-9c4bde4a2ac9487daeb5ab6dc99ce9a8 —
+  licensed under **CC-BY-4.0** (https://creativecommons.org/licenses/by/4.0/).
+- Changes made: decimated 349k → 144k triangles for the web, levelled and draped onto the
+  bust, re-scaled, and the authored materials replaced with the showroom's white gold and
+  diamond materials. Attribution is shown in the showroom details panel.
+
+Required credit line: *This work is based on "Tennis Chain"
+(https://sketchfab.com/3d-models/tennis-chain-9c4bde4a2ac9487daeb5ab6dc99ce9a8) by Graphetta
+(https://sketchfab.com/Graphetta) licensed under CC-BY-4.0
+(http://creativecommons.org/licenses/by/4.0/).*
+
+### Everything else
+
 All 3D geometry in the project — the hero ring, the craft stone and every showroom piece and
 display form — is built procedurally in code with Three.js geometries. No third-party model
 files are used.
